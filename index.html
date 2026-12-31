@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QuantumReady Consulting helps Python software teams discover cryptographic dependencies and prepare for post-quantum cryptography migration.">
+    <meta name="theme-color" content="#081c30">
+    <title>QuantumReady Consulting | Post-Quantum Readiness</title>
+
+    <style>
+        :root {
+            --navy: #081c30;
+            --navy-light: #143a50;
+            --teal: #71e4cf;
+            --text: #203449;
+            --muted: #526779;
+            --background: #f3f8fa;
+            --border: #dce7eb;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a { color: inherit; }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #0b92a0;
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: auto;
+        }
+
+        header {
+            background: linear-gradient(125deg, var(--navy), #174b5b);
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 22px 0;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span { color: var(--teal); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            color: #dcebf1;
+        }
+
+        .nav-links a:hover { color: var(--teal); }
+
+        .hero {
+            padding: 95px 0 115px;
+            max-width: 800px;
+        }
+
+        .eyebrow {
+            color: var(--teal);
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin: 20px 0;
+        }
+
+        h1 span { color: var(--teal); }
+
+        .hero p {
+            color: #d0e2eb;
+            font-size: 19px;
+            max-width: 690px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 24px;
+            background: var(--teal);
+            color: var(--navy);
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 800;
+            text-decoration: none;
+            margin-top: 18px;
+        }
+
+        .button:hover { background: #a0f3e3; }
+
+        .button-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid #a4c7d4;
+            margin-left: 10px;
+        }
+
+        .button-outline:hover {
+            background: #ffffff15;
+        }
+
+        .hero-note {
+            font-size: 13px !important;
+            color: #a9c5d2 !important;
+            margin-top: 26px;
+        }
+
+        section.content {
+            padding: 85px 0;
+        }
+
+        section.alt { background: var(--background); }
+
+        h2 {
+            font-size: clamp(30px, 4vw, 43px);
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin: 0 0 20px;
+        }
+
+        .lead {
+            color: var(--muted);
+            max-width: 750px;
+            font-size: 17px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 36px;
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            background: white;
+        }
+
+        .card-number {
+            color: #087e77;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin: 18px 0 12px;
+        }
+
+        .card p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: start;
+        }
+
+        .steps {
+            display: grid;
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .step {
+            border-left: 3px solid #0b9688;
+            padding-left: 20px;
+        }
+
+        .step h3 { margin: 0 0 5px; }
+
+        .step p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .info-panel {
+            background: #e9f3f5;
+            border: 1px solid #d1e2e7;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .info-panel h3 { margin-top: 0; }
+
+        .info-panel li { margin-bottom: 12px; }
+
+        .info-panel p { color: var(--muted); }
+
+        .product-preview {
+            margin-top: 40px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 15px 40px #081c3010;
+        }
+
+        .preview-header {
+            background: var(--navy);
+            color: white;
+            padding: 20px 25px;
+            font-weight: 700;
+        }
+
+        .preview-body { padding: 25px; }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .metric {
+            background: var(--background);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 32px;
+            color: var(--navy);
+        }
+
+        .table-scroll { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th { background: #edf4f6; }
+
+        .priority {
+            color: #986409;
+            font-weight: 700;
+        }
+
+        .preview-note {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .faq { max-width: 850px; }
+
+        details {
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        details p { color: var(--muted); }
+
+        .contact {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        .contact p {
+            max-width: 650px;
+            margin: 0 auto 20px;
+            color: #c7dce6;
+        }
+
+        .email-link {
+            display: block;
+            margin-top: 25px;
+            color: var(--teal);
+        }
+
+        footer {
+            background: #061522;
+            color: #afc5d0;
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            .cards, .two-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links a:not(:last-child) {
+                display: none;
+            }
+
+            .hero { padding: 65px 0 85px; }
+
+            section.content { padding: 60px 0; }
+
+            .metrics { grid-template-columns: 1fr; }
+
+            .button-outline {
+                margin-left: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+
+<body>
+    <header id="home">
+        <div class="container">
+            <nav aria-label="Main navigation">
+                <a class="brand" href="#home">
+                    ◇ QuantumReady <span>Consulting</span>
+                </a>
+
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+
+            <div class="hero">
+                <div class="eyebrow">Post-Quantum Cryptography Readiness</div>
+                <h1>Know your crypto. <span>Plan what's next.</span></h1>
+                <p>
+                    Discover selected cryptographic API usage in Python applications,
+                    understand potential migration needs, and take the first practical
+                    step toward post-quantum readiness.
+                </p>
+                <a
+                    class="button"
+                    href="mailto:Cyberkainewill@gmail.com?
+                subject=QuantumReady%20AI%20Lite%20Demo%20Request&amp;body=Hello%2C%20I%20would%20like%20to%20schedule%20a%20demo%20of%20QuantumReady%20AI%20Lite."
+                >
+                    Request a Demo →
+                </a>
+                <a class="button button-outline" href="#features">
+                    Explore Features
+                </a>
+                <p class="hero-note">
+                    Local-first · Human-reviewed · QuantumReady AI Lite v0.2.0
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="content" id="features">
+            <div class="container">
+                <h2>Cryptographic visibility, made practical.</h2>
+                <p class="lead">
+                    QuantumReady AI Lite is an early-stage discovery tool that
+                    helps software teams identify supported cryptographic patterns
+                    and organize findings for post-quantum migration review.
+                </p>
+
+                <div class="cards">
+                    <article class="card">
+                        <div class="card-number">01 / DISCOVER</div>
+                        <h3>Find cryptographic usage</h3>
+                        <p>
+                            Detect selected RSA, ECC, ECDSA, ECDH, and DSA
+                            API patterns with source file and line references.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-number">02 / ASSESS</div>
+                        <h3>Organize migration reviews</h3>
+                        <p>
+                            Review preliminary priorities, algorithm usage,
+                            and relevant post-quantum migration considerations.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-number">03 / REPORT</div>
+                        <h3>Generate clear reports</h3>
+                        <p>
+                            Export HTML and JSON reports with findings,
+                            scan coverage, recommendations, and limitations.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="content alt" id="how-it-works">
+            <div class="container two-columns">
+                <div>
+                    <h2>From source code to actionable insight.</h2>
+                    <p class="lead">
+                        Our current tool operates locally through a command-line
+                        interface or Streamlit dashboard.
+                    </p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <h3>1. Select</h3>
+                            <p>Choose a Python repository you are authorized to assess.</p>
+                        </div>
+
+                        <div class="step">
+                            <h3>2. Scan</h3>
+                            <p>Identify supported cryptographic calls and review scan coverage.</p>
+                        </div>
+
+                        <div class="step">
+                            <h3>3. Review</h3>
+                            <p>Use the report to guide human-reviewed migration planning.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="info-panel">
+                    <h3>Designed for</h3>
+                    <ul>
+                        <li>Python software development teams</li>
+                        <li>Cybersecurity consultants</li>
+                        <li>Organizations starting PQC readiness planning</li>
+                        <li>Application owners reviewing legacy cryptography</li>
+                    </ul>
+
+                    <h3>Current limitations</h3>
+                    <p>
+                        QuantumReady AI Lite is not a penetration test,
+                        comprehensive dependency inventory, automated migration
+                        service, security certification, or proof of quantum safety.
+                        Findings require human review.
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="content" id="product">
+            <div class="container">
+                <h2>See QuantumReady AI Lite in action.</h2>
+                <p class="lead">
+                    A local dashboard helps visualize detected cryptographic
+                    usage, preliminary priorities, and scan coverage.
+                </p>
+
+                <div class="product-preview">
+                    <div class="preview-header">
+                        QuantumReady AI Lite | Illustrative Assessment
+                    </div>
+
+                    <div class="preview-body">
+                        <div class="metrics">
+                            <div class="metric">
+                                Files scanned
+                                <strong>2</strong>
+                            </div>
+                            <div class="metric">
+                                Findings
+                                <strong>4</strong>
+                            </div>
+                            <div class="metric">
+                                Scan status
+                                <strong style="font-size: 24px;">Complete</strong>
+                            </div>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Algorithm</th>
+                                        <th>Priority</th>
+                                        <th>Review area</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RSA</td>
+                                        <td class="priority">Medium</td>
+                                        <td>Key usage and migration</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ECC</td>
+                                        <td class="priority">Medium</td>
+                                        <td>Cryptographic purpose</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ECDH / X25519</td>
+                                        <td class="priority">Medium</td>
+                                        <td>Key establishment</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="preview-note">
+                            Illustrative synthetic demo, not a real customer assessment.
+                            A complete scan only means the configured scan scope finished
+                            without reported skips or errors.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content alt" id="faq">
+            <div class="container faq">
+                <h2>Frequently asked questions</h2>
+
+                <details>
+                    <summary>Does QuantumReady AI Lite make applications quantum-safe?</summary>
+                    <p>
+                        No. It identifies selected cryptographic API usage for
+                        migration review. It does not modify cryptographic
+                        implementations or certify security.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Which programming languages are supported?</summary>
+                    <p>
+                        Version 0.2.0 focuses on Python source code and supported
+                        cryptographic API patterns.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Does my source code need to be uploaded?</summary>
+                    <p>
+                        The current scanner is designed to run locally.
+                        Customer assessments must be explicitly authorized
+                        and appropriately scoped.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Can I request a pilot assessment?</summary>
+                    <p>
+                        Yes. Contact us to discuss a limited, human-reviewed
+                        pilot assessment, deliverables, and source-code handling.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="eyebrow">Start the conversation</div>
+                <h2>Ready to explore your PQC readiness?</h2>
+                <p>
+                    Request a short demonstration of QuantumReady AI Lite
+                    using a synthetic Python application.
+                </p>
+
+                <a
+                    class="button"
+                    href="mailto:Cyberkainewill@gmail.com?
+                subject=QuantumReady%20AI%20Lite%20Demo%20Request&amp;body=Hello%2C%20I%20would%20like%20to%20schedule%20a%20demo%20of%20QuantumReady%20AI%20Lite."
+                >
+                    Request a Demo →
+                </a>
+
+                <a class="button button-outline" href="#features">
+                    Explore Features
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 QuantumReady Consulting |
+        QuantumReady AI Lite v0.2.0 |
+        Preliminary cryptographic discovery only.
+    </footer>
+</body>
+</html>
